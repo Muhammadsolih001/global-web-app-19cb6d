@@ -1,0 +1,300 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Global AI Hub — Free Universal Intelligence Platform</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <div class="app-container">
+        <!-- Sidebar Navigation -->
+        <aside class="sidebar" id="sidebar">
+            <div class="sidebar-header">
+                <div class="logo">
+                    <i class="fa-solid fa-globe-americas"></i>
+                    <span>GlobalAI</span>
+                </div>
+                <button class="sidebar-toggle" id="sidebarToggle" aria-label="Toggle Sidebar">
+                    <i class="fa-solid fa-chevron-left"></i>
+                </button>
+            </div>
+
+            <div class="workspace-selector">
+                <button class="workspace-btn" id="newChatBtn">
+                    <i class="fa-solid fa-plus"></i>
+                    <span>New Universal Chat</span>
+                </button>
+            </div>
+
+            <div class="nav-section">
+                <div class="section-title">Modules</div>
+                <ul class="nav-list">
+                    <li class="nav-item active" data-module="chat">
+                        <i class="fa-solid fa-comments"></i>
+                        <span>AI Assistant</span>
+                    </li>
+                    <li class="nav-item" data-module="code">
+                        <i class="fa-solid fa-code"></i>
+                        <span>Code Generator</span>
+                    </li>
+                    <li class="nav-item" data-module="image">
+                        <i class="fa-solid fa-image"></i>
+                        <span>Vision & Art</span>
+                    </li>
+                    <li class="nav-item" data-module="translate">
+                        <i class="fa-solid fa-language"></i>
+                        <span>Global Translate</span>
+                    </li>
+                </ul>
+            </div>
+
+            <div class="nav-section history-section">
+                <div class="section-title">Recent History</div>
+                <div class="history-list" id="historyList">
+                    <!-- Dynamically populated history items -->
+                </div>
+            </div>
+
+            <div class="sidebar-footer">
+                <div class="user-status">
+                    <div class="status-indicator free"></div>
+                    <div class="status-info">
+                        <span class="status-title">Global Tier</span>
+                        <span class="status-subtitle">100% Free & Unlimited</span>
+                    </div>
+                </div>
+                <button class="settings-btn" id="settingsBtn" aria-label="Settings">
+                    <i class="fa-solid fa-gear"></i>
+                </button>
+            </div>
+        </aside>
+
+        <!-- Main Content Area -->
+        <main class="main-content">
+            <!-- Top Navigation Bar -->
+            <header class="top-header">
+                <div class="header-left">
+                    <button class="menu-toggle" id="menuToggle" aria-label="Open Menu">
+                        <i class="fa-solid fa-bars"></i>
+                    </button>
+                    <div class="current-module-title" id="currentModuleTitle">AI Assistant</div>
+                </div>
+                <div class="header-right">
+                    <div class="global-stats">
+                        <span class="badge"><i class="fa-solid fa-bolt"></i> Latency: <span id="latencyIndicator">42</span>ms</span>
+                        <span class="badge"><i class="fa-solid fa-shield-halved"></i> Secure Node</span>
+                    </div>
+                    <div class="theme-switch" id="themeSwitch" aria-label="Toggle Theme">
+                        <i class="fa-solid fa-sun light-icon"></i>
+                        <i class="fa-solid fa-moon dark-icon"></i>
+                    </div>
+                </div>
+            </header>
+
+            <!-- Dynamic Module Views -->
+            <div class="module-container">
+                <!-- 1. Chat Module -->
+                <section class="module-view active" id="module-chat">
+                    <div class="chat-messages" id="chatMessages">
+                        <div class="welcome-banner">
+                            <div class="welcome-icon">
+                                <i class="fa-solid fa-microchip"></i>
+                            </div>
+                            <h2>Welcome to Global AI Intelligence</h2>
+                            <p>Ask anything, write code, analyze data, or brainstorm ideas instantly. Fully optimized for universal performance.</p>
+                            <div class="suggestion-chips">
+                                <button class="chip" data-prompt="Explain quantum computing in simple terms.">Quantum Computing</button>
+                                <button class="chip" data-prompt="Write a Python script to fetch weather data.">Python Weather API</button>
+                                <button class="chip" data-prompt="Give me 5 business ideas for a remote tech startup.">Startup Ideas</button>
+                                <button class="chip" data-prompt="Translate 'The future is decentralized' into 5 languages.">Global Translate</button>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="chat-input-wrapper">
+                        <div class="input-box">
+                            <textarea id="chatInput" placeholder="Message Global AI... (Shift + Enter for new line)" rows="1"></textarea>
+                            <div class="input-actions">
+                                <button class="action-btn" id="attachBtn" title="Attach File"><i class="fa-solid fa-paperclip"></i></button>
+                                <button class="action-btn send-btn" id="sendBtn" title="Send Message"><i class="fa-solid fa-arrow-up"></i></button>
+                            </div>
+                        </div>
+                        <div class="disclaimer">Global AI may produce inaccurate info. Verify critical data. Free open-source release.</div>
+                    </div>
+                </section>
+
+                <!-- 2. Code Generator Module -->
+                <section class="module-view" id="module-code">
+                    <div class="code-workspace">
+                        <div class="code-sidebar-panel">
+                            <h3>Code Generator & Sandbox</h3>
+                            <p>Generate production-ready boilerplate, algorithms, or fix bugs across 50+ languages.</p>
+                            <div class="form-group">
+                                <label for="codeLang">Language / Framework</label>
+                                <select id="codeLang">
+                                    <option value="javascript">JavaScript / Node.js</option>
+                                    <option value="python">Python 3.11</option>
+                                    <option value="typescript">TypeScript</option>
+                                    <option value="rust">Rust</option>
+                                    <option value="go">Go</option>
+                                    <option value="html">HTML/CSS/JS</option>
+                                </select>
+                            </div>
+                            <div class="form-group">
+                                <label for="codePrompt">Task Description</label>
+                                <textarea id="codePrompt" rows="5" placeholder="e.g., Create an Express middleware for rate limiting using Redis..."></textarea>
+                            </div>
+                            <button class="primary-btn" id="generateCodeBtn"><i class="fa-solid fa-code"></i> Generate Code</button>
+                        </div>
+                        <div class="code-preview-panel">
+                            <div class="code-header">
+                                <span class="file-name" id="codeFileName">output.js</span>
+                                <button class="copy-code-btn" id="copyCodeBtn"><i class="fa-regular fa-copy"></i> Copy</button>
+                            </div>
+                            <pre><code id="codeOutput" class="language-javascript">// Generated code will appear here...</code></pre>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- 3. Vision & Art Module -->
+                <section class="module-view" id="module-image">
+                    <div class="vision-workspace">
+                        <div class="vision-controls">
+                            <h3>Generative Vision & Concept Art</h3>
+                            <p>Describe what you want to visualize, and our neural engine renders high-definition concepts.</p>
+                            <div class="form-group">
+                                <label for="imagePrompt">Image Prompt</label>
+                                <textarea id="imagePrompt" rows="4" placeholder="Cyberpunk Tokyo street at night, neon lights, highly detailed, 4k..."></textarea>
+                            </div>
+                            <div class="form-row">
+                                <div class="form-group">
+                                    <label for="imageStyle">Art Style</label>
+                                    <select id="imageStyle">
+                                        <option value="photorealistic">Photorealistic</option>
+                                        <option value="anime">Anime / Manga</option>
+                                        <option value="cyberpunk">Cyberpunk</option>
+                                        <option value="oil">Oil Painting</option>
+                                        <option value="3d">3D Render</option>
+                                    </select>
+                                </div>
+                                <div class="form-group">
+                                    <label for="imageAspect">Aspect Ratio</label>
+                                    <select id="imageAspect">
+                                        <option value="1:1">Square (1:1)</option>
+                                        <option value="16:9">Landscape (16:9)</option>
+                                        <option value="9:16">Portrait (9:16)</option>
+                                    </select>
+                                </div>
+                            </div>
+                            <button class="primary-btn" id="generateImageBtn"><i class="fa-solid fa-wand-magic-sparkles"></i> Render Image</button>
+                        </div>
+                        <div class="vision-display" id="visionDisplay">
+                            <div class="placeholder-art">
+                                <i class="fa-regular fa-image"></i>
+                                <span>Your generated artwork will appear here</span>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- 4. Global Translate Module -->
+                <section class="module-view" id="module-translate">
+                    <div class="translate-workspace">
+                        <div class="translate-box">
+                            <div class="translate-toolbar">
+                                <select id="sourceLang">
+                                    <option value="auto">Detect Language</option>
+                                    <option value="en">English</option>
+                                    <option value="uz">Uzbek</option>
+                                    <option value="ru">Russian</option>
+                                    <option value="es">Spanish</option>
+                                    <option value="zh">Chinese</option>
+                                </select>
+                            </div>
+                            <textarea id="sourceText" placeholder="Enter text to translate globally..."></textarea>
+                        </div>
+                        <div class="translate-switch-col">
+                            <button class="icon-btn" id="swapLangBtn" title="Swap Languages"><i class="fa-solid fa-right-left"></i></button>
+                        </div>
+                        <div class="translate-box">
+                            <div class="translate-toolbar">
+                                <select id="targetLang">
+                                    <option value="uz">Uzbek</option>
+                                    <option value="en">English</option>
+                                    <option value="ru">Russian</option>
+                                    <option value="es">Spanish</option>
+                                    <option value="zh">Chinese</option>
+                                    <option value="de">German</option>
+                                </select>
+                                <button class="icon-btn" id="copyTranslationBtn" title="Copy Translation"><i class="fa-regular fa-copy"></i></button>
+                            </div>
+                            <textarea id="targetText" readonly placeholder="Translation will appear instantly..."></textarea>
+                        </div>
+                    </div>
+                    <div class="translate-action-row">
+                        <button class="primary-btn" id="translateBtn"><i class="fa-solid fa-language"></i> Translate Now</button>
+                    </div>
+                </section>
+            </div>
+        </main>
+    </div>
+
+    <!-- Settings Modal -->
+    <div class="modal-overlay" id="settingsModal">
+        <div class="modal">
+            <div class="modal-header">
+                <h3>Global Settings</h3>
+                <button class="close-modal" id="closeModalBtn"><i class="fa-solid fa-xmark"></i></button>
+            </div>
+            <div class="modal-body">
+                <div class="setting-item">
+                    <div class="setting-info">
+                        <h4>AI Engine Mode</h4>
+                        <p>Select the neural backend behavior</p>
+                    </div>
+                    <select id="engineModeSetting">
+                        <option value="balanced">Balanced (Recommended)</option>
+                        <option value="creative">High Creativity</option>
+                        <option value="precise">Precise / Analytical</option>
+                    </select>
+                </div>
+                <div class="setting-item">
+                    <div class="setting-info">
+                        <h4>Stream Responses</h4>
+                        <p>Stream text token by token in real-time</p>
+                    </div>
+                    <label class="switch">
+                        <input type="checkbox" id="streamSetting" checked>
+                        <span class="slider round"></span>
+                    </label>
+                </div>
+                <div class="setting-item">
+                    <div class="setting-info">
+                        <h4>Local Storage Cache</h4>
+                        <p>Save session history locally in browser</p>
+                    </div>
+                    <label class="switch">
+                        <input type="checkbox" id="cacheSetting" checked>
+                        <span class="slider round"></span>
+                    </label>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button class="secondary-btn" id="resetDataBtn">Clear History</button>
+                <button class="primary-btn" id="saveSettingsBtn">Save Changes</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Toast Notification System -->
+    <div class="toast-container" id="toastContainer"></div>
+
+    <!-- External Libraries (Marked for fallback handling in app.js) -->
+    <script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
+    <script src="app.js"></script>
+</body>
+</html>
