@@ -1,0 +1,29 @@
+{
+  "name": "global-web-application",
+  "version": "1.0.0",
+  "description": "Enterprise-grade global web application built with Node.js and modern frontend stack.",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node --watch server.js"
+  },
+  "keywords": [
+    "global",
+    "web-app",
+    "nodejs",
+    "express",
+    "docker"
+  ],
+  "author": "Senior Architect",
+  "license": "MIT",
+  "dependencies": {
+    "dotenv": "^16.4.5",
+    "express": "^4.19.2",
+    "helmet": "^7.1.0",
+    "morgan": "^1.10.0",
+    "compression": "^1.7.4"
+  },
+  "engines": {
+    "node": ">=20.0.0"
+  }
+}
